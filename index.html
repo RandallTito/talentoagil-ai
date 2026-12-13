@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalentoÁgil AI — Plataforma de RR.HH. con IA para PYMEs</title>
+    <meta
+      name="description"
+      content="Contrata en menos de 4 días, entrena en 7 días y reduce la rotación laboral sin área de RR.HH. Enlaces únicos por WhatsApp y QR, entrevistas abiertas y panel administrador."
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="#inicio" class="brand-logo">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              <path d="M8 10h8"></path>
+              <path d="M8 14h5"></path>
+            </svg>
+          </div>
+          <span>TalentoÁgil <em>AI</em></span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#inicio">Inicio</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#modulos">Módulos IA</a>
+          <a href="#planes">Planes</a>
+          <a href="#contacto">Contacto y FAQ</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="app.html" class="btn btn-primary btn-sm">Iniciar Sesión</a>
+          <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Abrir menú"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. INICIO (Hero + Preview + KPIs) -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="badge badge-green">
+              ● RR.HH. con IA para PYMEs de alta rotación (5 a 50 trabajadores)
+            </span>
+            <h1>
+              Contrata en <span class="highlight">menos de 4 días</span> y retén
+              a tu equipo, sin área de RR.HH.
+            </h1>
+            <p class="hero-lead">
+              Comparte un enlace único por WhatsApp, redes sociales o QR. La IA
+              entrevista con <strong>preguntas abiertas adaptadas al oficio</strong>
+              (y CV opcional), arma tu <strong>Terna Top 3</strong>, genera el
+              onboarding de 7 días y alerta sobre rotación temprana.
+            </p>
+            <div class="hero-ctas">
+              <a href="app.html" class="btn btn-primary btn-lg">
+                Ingresar al Panel RR.HH. →
+              </a>
+              <a
+                href="postular.html?vac=vac-mozo"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline btn-lg"
+              >
+                Probar Portal Postulante ↗
+              </a>
+            </div>
+            <div class="hero-trust">
+              <span>✓ 1.ª vacante gratis</span>
+              <span>✓ Sin registro ni apps para el trabajador</span>
+              <span>✓ IA local o Gemini API</span>
+            </div>
+
+            <div class="roles-strip" aria-label="Oficios soportados">
+              <span class="role-chip">🍽️ Restaurantes</span>
+              <span class="role-chip">🏪 Comercios</span>
+              <span class="role-chip">🧹 Limpieza</span>
+              <span class="role-chip">🔧 Mecánica</span>
+              <span class="role-chip">⚡ Soldadura</span>
+              <span class="role-chip">🎧 Call Centers</span>
+              <span class="role-chip">🛡️ Seguridad</span>
+              <span class="role-chip">📦 Almacén y Delivery</span>
+            </div>
+          </div>
+
+          <!-- Phone / Mobile Preview -->
+          <div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="wa-topbar">
+                  <div class="wa-contact">
+                    <div class="wa-avatar">TA</div>
+                    <div>
+                      <div class="wa-name">TalentoÁgil AI • Flujo Real</div>
+                      <div class="wa-status">Enlace por WhatsApp • Sin descargas</div>
+                    </div>
+                  </div>
+                  <span class="badge badge-green" style="font-size: 0.68rem;">
+                    En vivo
+                  </span>
+                </div>
+
+                <div class="phone-tabs" role="tablist">
+                  <button
+                    class="phone-tab active"
+                    data-preview="entrevista"
+                    type="button"
+                  >
+                    1. Entrevista
+                  </button>
+                  <button
+                    class="phone-tab"
+                    data-preview="onboarding"
+                    type="button"
+                  >
+                    2. Onboarding
+                  </button>
+                  <button class="phone-tab" data-preview="clima" type="button">
+                    3. Clima
+                  </button>
+                </div>
+
+                <div class="wa-chat-body" id="heroWaChat"></div>
+
+                <div class="phone-footer-cta">
+                  <span>Prueba el acceso real al sistema</span>
+                  <a
+                    href="app.html"
+                    style="color: var(--brand-dark); font-weight: 700;"
+                  >
+                    Iniciar Sesión →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPIs del PDF (Sección 1.4) -->
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-value"><span>-70%</span> &nbsp;(&lt; 4 días)</div>
+            <div class="kpi-label">Tiempo de contratación</div>
+            <div class="kpi-sub">
+              De 3 semanas revisando CVs manualmente a decidir sobre tu terna en días.
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value"><span>-25%</span> rotación</div>
+            <div class="kpi-label">Rotación temprana (primeros 90 días)</div>
+            <div class="kpi-sub">
+              Mejor ajuste técnico/actitudinal, capacitación en 7 días y alertas tempranas.
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value"><span>6 a 8 h</span> / sem</div>
+            <div class="kpi-label">Ahorro de tiempo para el dueño</div>
+            <div class="kpi-sub">
+              Menos filtros repetitivos, más foco en ventas y operación del negocio.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CÓMO FUNCIONA (Flujo claro + Dos espacios separados) -->
+    <section id="como-funciona" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-blue">Proceso Simple en 4 Pasos</span>
+          <h2>Un flujo claro para el dueño, sin fricción para el trabajador</h2>
+          <p>
+            Separamos completamente la gestión administrativa de la experiencia
+            del postulante para que cualquiera pueda usarlo desde el primer día.
+          </p>
+        </div>
+
+        <div class="flow-grid" style="margin-top: 0;">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <h4>Crea tu vacante y preguntas</h4>
+            <p>
+              Escribe cualquier puesto (mozo, soldador, limpieza, cajero). La IA
+              sugiere 5 preguntas abiertas que puedes editar o ampliar.
+            </p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <h4>Comparte el enlace o QR</h4>
+            <p>
+              Publica el enlace público en Facebook/bolsas/QR del local o envía
+              un enlace único 1 a 1 por WhatsApp.
+            </p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <h4>Entrevista abierta + CV</h4>
+            <p>
+              El postulante entra sin contraseña, adjunta su CV (opcional) y
+              responde con sus propias palabras sin pistas.
+            </p>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">4</div>
+            <h4>Decide, entrena y retiene</h4>
+            <p>
+              Revisa tu Terna Top 3, contrata con 1 clic, envía el enlace de
+              Onboarding (7 días) y monitorea el clima laboral.
+            </p>
+          </div>
+        </div>
+
+        <div class="portals-grid">
+          <div class="portal-highlight admin-card">
+            <div>
+              <span class="badge badge-slate">🔐 Acceso con Usuario y Contraseña</span>
+              <h3 style="margin: 12px 0 8px;">Panel Administrador de RR.HH.</h3>
+              <p style="margin: 0; font-size: 0.92rem; color: var(--ink-muted);">
+                Espacio privado exclusivo para el dueño o encargado: crea
+                vacantes, personaliza preguntas con IA o manualmente, genera
+                enlaces, revisa CVs y decide sobre la Terna Top 3, Onboarding y
+                alertas de rotación.
+              </p>
+            </div>
+            <div>
+              <a href="app.html" class="btn btn-dark">
+                Iniciar Sesión en Panel RR.HH. →
+              </a>
+            </div>
+          </div>
+
+          <div class="portal-highlight worker-card">
+            <div>
+              <span class="badge badge-green">📱 Acceso por Enlace Único (Sin Registro)</span>
+              <h3 style="margin: 12px 0 8px;">Portal del Postulante y Trabajador</h3>
+              <p style="margin: 0; font-size: 0.92rem; color: var(--ink-muted);">
+                Pensado para personas con poca experiencia digital: abre el link
+                recibido por WhatsApp o QR desde el celular sin crear cuentas ni
+                descargar apps para postular, entrenar (7 días) o responder la
+                encuesta quincenal.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a
+                href="postular.html?vac=vac-mozo"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-primary"
+              >
+                Abrir Portal Postulante ↗
+              </a>
+              <a
+                href="postular.html?mode=onboarding&emp=onb-1"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline btn-sm"
+              >
+                Ver Reto Trabajador ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MÓDULOS IA + ANTES VS HOY + CALCULADORA -->
+    <section id="modulos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-green">Las 3 Funciones de Inteligencia Artificial</span>
+          <h2>Todo el ciclo laboral cubierto en una sola herramienta</h2>
+          <p>
+            Desde el primer filtro hasta la retención de tu equipo, con respaldo
+            de IA local o integración opcional con Gemini API.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card before">
+            <h3>✕ Sin TalentoÁgil AI (Antes)</h3>
+            <ul class="check-list">
+              <li><span>•</span><span>Semanas filtrando mensajes y CVs sin orden.</span></li>
+              <li><span>•</span><span>Vacantes abiertas que cuestan ventas y mala atención.</span></li>
+              <li><span>•</span><span>Personal nuevo sin guía clara que renuncia el primer mes.</span></li>
+              <li><span>•</span><span>Renuncias sorpresa detectadas cuando ya es tarde.</span></li>
+            </ul>
+          </div>
+
+          <div class="compare-card after">
+            <h3>✓ Con TalentoÁgil AI (Hoy)</h3>
+            <ul class="check-list">
+              <li><span>✓</span><span>Preguntas abiertas adaptadas al oficio + CV opcional en minutos.</span></li>
+              <li><span>✓</span><span>Terna Top 3 priorizada por compatibilidad en menos de 4 días.</span></li>
+              <li><span>✓</span><span>Manual de bienvenida automático y retos de 1 min durante 7 días.</span></li>
+              <li><span>✓</span><span>Encuestas quincenales con análisis de sentimiento y plan de acción.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div>
+              <div
+                class="feature-icon"
+                style="background: var(--brand-light); color: var(--brand-dark);"
+              >
+                💬
+              </div>
+              <h3>a) Selección abierta por enlace y Terna Top 3</h3>
+              <p>
+                Adapta automáticamente 5 preguntas (o más manuales) a cualquier
+                puesto: mozo, cajero, limpieza, mecánico, soldador o seguridad.
+                Sin respuestas sugeridas para evaluar criterio real.
+              </p>
+              <ul class="check-list">
+                <li><span>✓</span><span>Subida opcional de CV visible en el panel RR.HH.</span></li>
+                <li><span>✓</span><span>Puntaje 0-100 y <strong>Terna Top 3</strong> ordenada.</span></li>
+              </ul>
+            </div>
+            <div style="margin-top: 18px;">
+              <a href="app.html#reclutamiento" class="btn btn-outline btn-sm">
+                Gestionar en Panel RR.HH. →
+              </a>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div>
+              <div
+                class="feature-icon"
+                style="background: var(--accent-blue-light); color: #1d4ed8;"
+              >
+                🎓
+              </div>
+              <h3>b) Onboarding y micro-capacitación (7 días)</h3>
+              <p>
+                Genera el manual de bienvenida según el puesto contratado y
+                envía al nuevo trabajador un enlace fijo con retos diarios de 1
+                minuto durante su primera semana.
+              </p>
+              <ul class="check-list">
+                <li><span>✓</span><span>Avance en porcentaje por trabajador.</span></li>
+                <li><span>✓</span><span>Reporte claro de temas dominados vs por reforzar.</span></li>
+              </ul>
+            </div>
+            <div style="margin-top: 18px;">
+              <a href="app.html#onboarding" class="btn btn-outline btn-sm">
+                Ver Onboarding en Panel →
+              </a>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div>
+              <div
+                class="feature-icon"
+                style="background: var(--amber-light); color: #b45309;"
+              >
+                🌡️
+              </div>
+              <h3>c) Termómetro de clima y alertas de rotación</h3>
+              <p>
+                Envía encuestas quincenales breves por enlace o QR interno y
+                aplica análisis de sentimiento para detectar cansancio o
+                desmotivación antes de una renuncia.
+              </p>
+              <ul class="check-list">
+                <li><span>✓</span><span>Semáforo de clima (Favorable / Medio / Alto).</span></li>
+                <li><span>✓</span><span>Acciones sugeridas: conversación, ajuste de turno o reconocimiento.</span></li>
+              </ul>
+            </div>
+            <div style="margin-top: 18px;">
+              <a href="app.html#clima" class="btn btn-outline btn-sm">
+                Ver Termómetro en Panel →
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Calculadora interactiva -->
+        <div class="roi-box">
+          <div>
+            <span class="badge badge-green">Calculadora de Impacto PYME</span>
+            <h3 style="margin-top: 12px;">
+              Estima cuántas horas semanales recuperaría tu negocio
+            </h3>
+            <p>
+              Ajusta el tamaño de tu equipo y tus vacantes trimestrales con base
+              en los indicadores del proyecto.
+            </p>
+            <div class="roi-controls">
+              <div class="roi-control">
+                <label>
+                  <span>Trabajadores en tu PYME</span>
+                  <span id="calcWorkersVal">18 trabajadores</span>
+                </label>
+                <input type="range" id="calcWorkers" min="5" max="50" value="18" />
+              </div>
+              <div class="roi-control">
+                <label>
+                  <span>Vacantes nuevas por trimestre</span>
+                  <span id="calcVacanciesVal">4 vacantes</span>
+                </label>
+                <input type="range" id="calcVacancies" min="1" max="12" value="4" />
+              </div>
+            </div>
+          </div>
+
+          <div class="roi-results">
+            <div class="roi-metric">
+              <span>Tiempo estimado para contratar</span>
+              <strong id="roiDays">&lt; 4 días (vs 21 días)</strong>
+            </div>
+            <div class="roi-metric">
+              <span>Horas ahorradas al dueño / mes</span>
+              <strong id="roiHours">32 horas (8 h/sem)</strong>
+            </div>
+            <div class="roi-metric">
+              <span>Reducción proyectada de rotación temprana</span>
+              <strong>-25% en 90 días</strong>
+            </div>
+            <div style="padding-top: 4px;">
+              <a href="app.html" class="btn btn-primary" style="width: 100%;">
+                Entrar al Panel Administrador →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. USO RESPONSABLE DE IA & CASOS PILOTO -->
+    <section id="ia-responsable" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-blue">Innovación y Uso Responsable de la IA</span>
+          <h2>Evaluación justa, transparente y siempre bajo control humano</h2>
+          <p>
+            La IA ordena la información y detecta alertas tempranas; la decisión
+            final siempre pertenece al dueño del negocio.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div style="font-size: 1.4rem;">📱</div>
+            <h4>Cero barreras digitales</h4>
+            <p>
+              El trabajador usa WhatsApp y enlaces directos desde su celular, sin
+              crear contraseñas ni descargar apps.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div style="font-size: 1.4rem;">🤝</div>
+            <h4>Decisión final humana</h4>
+            <p>
+              La IA recomienda la Terna Top 3 y acciones de clima, pero el dueño
+              siempre elige a quién contratar.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div style="font-size: 1.4rem;">🔒</div>
+            <h4>Consentimiento explícito</h4>
+            <p>
+              Se solicita autorización expresa antes de registrar respuestas o
+              CV, en línea con la protección de datos.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div style="font-size: 1.4rem;">⚖️</div>
+            <h4>Sin sesgos ni pistas</h4>
+            <p>
+              Evaluación abierta enfocada solo en disponibilidad, experiencia y
+              habilidades reales del puesto.
+            </p>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="quote-card">
+            <p>
+              “Pegamos el enlace en Facebook y el QR en puerta. En 3 días
+              tuvimos nuestra Terna Top 3 de mozos con respuestas reales y sin
+              perder noches filtrando mensajes.”
+            </p>
+            <div class="quote-author">Carlos Mendoza</div>
+            <div class="quote-role">Dueño • Restaurante El Buen Sabor (18 pers.)</div>
+          </div>
+          <div class="quote-card">
+            <p>
+              “Para contratar soldadores y mecánicos personalizamos 6 preguntas
+              de seguridad y los postulantes subieron su CV opcional. El filtro
+              fue inmediato.”
+            </p>
+            <div class="quote-author">Jorge Paredes</div>
+            <div class="quote-role">Gerente • Taller MetalSur (14 pers.)</div>
+          </div>
+          <div class="quote-card">
+            <p>
+              “La encuesta quincenal nos alertó a tiempo que el turno de cierre
+              estaba agotado. Rotamos horarios y evitamos dos renuncias en el mes.”
+            </p>
+            <div class="quote-author">Martín Herrera</div>
+            <div class="quote-role">Operaciones • Call Center ConectaSur (32 pers.)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PLANES Y SUSCRIPCIÓN (Business Canvas) -->
+    <section id="planes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-green">Modelo de Suscripción PYME</span>
+          <h2>Planes simples que crecen con tu empresa</h2>
+          <p>
+            Empieza con <strong>1 vacante gratuita</strong>. En piloto opera con
+            enlaces por WhatsApp y escala a <strong>WhatsApp Business API</strong>.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <span class="badge badge-slate">Básico</span>
+              <div class="price-tag">S/ 99 <small>/ mes</small></div>
+              <p style="font-size: 0.9rem; color: var(--ink-muted);">
+                Para PYMEs que quieren filtrar postulantes rápido y sin sesgos.
+              </p>
+              <hr />
+              <ul class="check-list">
+                <li><span>✓</span><span>Vacantes con preguntas abiertas IA + manuales</span></li>
+                <li><span>✓</span><span>Enlaces públicos/QR y enlaces únicos 1 a 1</span></li>
+                <li><span>✓</span><span>Subida opcional de CV y Terna Top 3</span></li>
+                <li><span>✓</span><span>1 vacante gratuita inicial</span></li>
+              </ul>
+            </div>
+            <div style="margin-top: 24px;">
+              <a
+                href="#contacto"
+                class="btn btn-outline plan-select-btn"
+                data-plan="Básico"
+                style="width: 100%;"
+              >
+                Solicitar Plan Básico
+              </a>
+            </div>
+          </div>
+
+          <div class="price-card featured">
+            <div>
+              <span class="badge badge-green">Pro • Más Popular</span>
+              <div class="price-tag">S/ 169 <small>/ mes</small></div>
+              <p style="font-size: 0.9rem; color: var(--ink-muted);">
+                Contrata rápido y entrena al nuevo ingreso en sus primeros 7 días.
+              </p>
+              <hr />
+              <ul class="check-list">
+                <li><span>✓</span><span><strong>Todo lo del Plan Básico</strong></span></li>
+                <li><span>✓</span><span>Generador automático de manual de bienvenida</span></li>
+                <li><span>✓</span><span>Retos de micro-capacitación (Días 1 al 7)</span></li>
+                <li><span>✓</span><span>Reporte de avance y temas por reforzar</span></li>
+                <li><span>✓</span><span>Onboarding guiado de 1 hora</span></li>
+              </ul>
+            </div>
+            <div style="margin-top: 24px;">
+              <a
+                href="#contacto"
+                class="btn btn-primary plan-select-btn"
+                data-plan="Pro"
+                style="width: 100%;"
+              >
+                Probar Plan Pro Gratis
+              </a>
+            </div>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <span class="badge badge-blue">Total</span>
+              <div class="price-tag">S/ 239 <small>/ mes</small></div>
+              <p style="font-size: 0.9rem; color: var(--ink-muted);">
+                Control completo para reducir la rotación temprana hasta en 25%.
+              </p>
+              <hr />
+              <ul class="check-list">
+                <li><span>✓</span><span><strong>Todo lo del Plan Pro</strong></span></li>
+                <li><span>✓</span><span>Termómetro de clima laboral quincenal</span></li>
+                <li><span>✓</span><span>Análisis de sentimiento y alertas tempranas</span></li>
+                <li><span>✓</span><span>Automatización vía WhatsApp Business API</span></li>
+                <li><span>✓</span><span>Reportes mensuales de horas ahorradas</span></li>
+              </ul>
+            </div>
+            <div style="margin-top: 24px;">
+              <a
+                href="#contacto"
+                class="btn btn-dark plan-select-btn"
+                data-plan="Total"
+                style="width: 100%;"
+              >
+                Solicitar Plan Total
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p
+          style="
+            text-align: center;
+            color: var(--ink-soft);
+            font-size: 0.88rem;
+            margin-top: 20px;
+          "
+        >
+          Adicionales: vacante extra y paquetes de capacitación a medida.
+          Programa de referidos: <strong>1 mes gratis</strong> por cada PYME recomendada.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. CONTACTO (Solicitud de Demo) & FAQ -->
+    <section id="contacto" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-green">Contacto y Preguntas Frecuentes</span>
+          <h2>Solicita una demostración para tu PYME</h2>
+          <p>
+            Agenda una prueba con tu primera vacante gratis o resuelve tus dudas
+            sobre cómo opera TalentoÁgil AI.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card-box">
+            <h3 style="margin-top: 0;">Solicitar Demostración Gratuita</h3>
+            <p style="color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 18px;">
+              Déjanos tus datos y recibe acceso guiado por WhatsApp.
+            </p>
+            <form id="demoForm" class="form-grid">
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="leadName">Nombre y Apellido *</label>
+                  <input type="text" id="leadName" required placeholder="Ej. Ana Torres" />
+                </div>
+                <div class="field">
+                  <label for="leadBusiness">Nombre de la PYME *</label>
+                  <input type="text" id="leadBusiness" required placeholder="Ej. Café Central" />
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="leadSector">Rubro *</label>
+                  <select id="leadSector" required>
+                    <option value="Restaurante">Restaurante / Cafetería</option>
+                    <option value="Comercio minorista">Comercio minorista / Tienda</option>
+                    <option value="Taller / Servicios técnicos">Taller (Mecánica / Soldadura)</option>
+                    <option value="Limpieza / Seguridad">Limpieza / Seguridad / Delivery</option>
+                    <option value="Call center">Call center pequeño</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="leadSize">N.º de trabajadores *</label>
+                  <select id="leadSize" required>
+                    <option value="5 a 15">5 a 15 trabajadores</option>
+                    <option value="16 a 30">16 a 30 trabajadores</option>
+                    <option value="31 a 50">31 a 50 trabajadores</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="leadWhatsapp">Número de WhatsApp *</label>
+                  <input type="tel" id="leadWhatsapp" required placeholder="+51 999 888 777" />
+                </div>
+                <div class="field">
+                  <label for="leadPlan">Plan de interés</label>
+                  <select id="leadPlan">
+                    <option value="Prueba Gratuita (1 vacante)">Prueba Gratuita (1 vacante)</option>
+                    <option value="Básico">Plan Básico (S/ 99/mes)</option>
+                    <option value="Pro">Plan Pro (S/ 169/mes)</option>
+                    <option value="Total">Plan Total (S/ 239/mes)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="leadNotes">¿Qué puesto buscas cubrir primero?</label>
+                <textarea id="leadNotes" rows="2" placeholder="Ej. Necesito 1 soldador, 2 mozos o personal de limpieza..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg">
+                Enviar Solicitud de Demo
+              </button>
+            </form>
+
+            <div
+              id="demoConfirmation"
+              style="
+                display: none;
+                margin-top: 16px;
+                padding: 16px;
+                background: var(--brand-light);
+                border: 1px solid #86efac;
+                border-radius: 12px;
+                font-size: 0.9rem;
+              "
+            ></div>
+
+            <div
+              style="
+                margin-top: 20px;
+                padding-top: 16px;
+                border-top: 1px solid var(--border);
+                font-size: 0.85rem;
+                color: var(--ink-muted);
+                display: grid;
+                gap: 4px;
+              "
+            >
+              <strong>Datos de contacto del proyecto:</strong>
+              <span>WhatsApp Business Demo: +51 900 123 456</span>
+              <span>Correo: contacto@talentoagil.ai</span>
+              <span>Horario: Lunes a Sábado, 8:30 a.m. – 6:30 p.m.</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin-top: 0; margin-bottom: 14px;">Preguntas Frecuentes (FAQ)</h3>
+            <div class="faq-list" id="faqList">
+              <div class="faq-item open">
+                <button class="faq-question" type="button">
+                  <span>¿Cómo se enteran los postulantes de nuestras vacantes?</span>
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                  Cada vacante genera un <strong>enlace público</strong> (para
+                  pegar en Facebook, TikTok, Computrabajo o un cartel QR en tu
+                  local) y <strong>enlaces únicos 1 a 1</strong> para enviar por
+                  WhatsApp a candidatos específicos.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span>¿Sirve para puestos técnicos como mecánico, soldador o limpieza?</span>
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                  Sí. Al escribir el puesto, la IA sugiere automáticamente 5
+                  preguntas abiertas sobre horario, experiencia, seguridad y
+                  casos reales de ese oficio, y el dueño puede editarlas o añadir
+                  más preguntas manualmente.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span>¿El postulante debe subir CV o crear una cuenta?</span>
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                  No necesita crear cuenta ni contraseña. Subir el CV (PDF o
+                  foto) es <strong>opcional</strong>: quienes tienen CV lo
+                  adjuntan para que el dueño lo vea en el panel, y quienes no
+                  tienen responden directamente con sus propias palabras.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span>¿Cómo recuerda el trabajador llenar el Onboarding de 7 días o la encuesta quincenal?</span>
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                  En fase inicial el encargado comparte el enlace directo por
+                  WhatsApp (o el trabajador lo guarda como ícono en su celular /
+                  escanea un QR interno). En el Plan Total, los recordatorios se
+                  automatizan por WhatsApp Business API.
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button class="faq-question" type="button">
+                  <span>¿La IA decide a quién contratar?</span>
+                  <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-answer">
+                  No. La IA analiza respuestas abiertas sin pistas y entrega una
+                  Terna Top 3 ordenada con puntaje y resumen, pero el dueño
+                  siempre toma la decisión final dentro de su Panel RR.HH.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color: #fff;">TalentoÁgil AI</strong> — Proyecto final:
+          Diseño de Aplicativos Digitales para los Negocios
+        </div>
+        <div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap;">
+          <a href="#inicio">Inicio</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#modulos">Módulos IA</a>
+          <a href="#planes">Planes</a>
+          <a href="app.html" style="color: #4ade80; font-weight: 700;">
+            Iniciar Sesión RR.HH. →
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script defer src="js/data.js"></script>
+    <script defer src="js/landing.js"></script>
+  </body>
+</html>

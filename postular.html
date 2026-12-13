@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalentoÁgil AI — Portal del Postulante y Trabajador</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      .portal-wrap {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px 16px;
+        background: radial-gradient(
+            800px 380px at 80% 0%,
+            rgba(22, 163, 74, 0.12),
+            transparent 70%
+          ),
+          var(--bg);
+      }
+
+      .portal-card {
+        width: 100%;
+        max-width: 560px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+      }
+
+      .portal-header {
+        background: var(--navy);
+        color: #fff;
+        padding: 20px 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .portal-meta {
+        background: var(--surface-alt);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 22px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 0.82rem;
+        color: var(--ink-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portal-wrap">
+      <div class="portal-card" id="portalCard">
+        <div class="portal-header">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <path d="M8 10h8"></path>
+                <path d="M8 14h5"></path>
+              </svg>
+            </div>
+            <div>
+              <div style="font-weight: 800; font-size: 1.05rem;">
+                TalentoÁgil <span style="color: #4ade80;">AI</span>
+              </div>
+              <div style="font-size: 0.78rem; color: #cbd5e1;" id="portalBizName">
+                Entrevista Digital para Postulantes
+              </div>
+            </div>
+          </div>
+          <span class="badge badge-green" id="portalTokenBadge">Enlace único</span>
+        </div>
+
+        <div class="portal-meta" id="portalMeta">
+          <span>Cargando vacante...</span>
+        </div>
+
+        <div id="portalBody"></div>
+      </div>
+    </div>
+
+    <script defer src="js/data.js"></script>
+    <script defer src="js/nlp-engine.js"></script>
+    <script defer src="js/postular.js"></script>
+  </body>
+</html>

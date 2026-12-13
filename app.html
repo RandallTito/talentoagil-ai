@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TalentoÁgil AI — Panel Administrador RR.HH.</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- PANTALLA DE INICIO DE SESIÓN / REGISTRO PYME -->
+    <section id="authScreen" class="auth-screen">
+      <div class="auth-shell">
+        <div class="auth-brand-pane">
+          <div>
+            <a href="index.html" class="brand-logo" style="color: #fff;">
+              <div class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  <path d="M8 10h8"></path>
+                  <path d="M8 14h5"></path>
+                </svg>
+              </div>
+              <span>TalentoÁgil <em style="color: #4ade80;">AI</em></span>
+            </a>
+
+            <h2>Panel privado para Dueños y RR.HH.</h2>
+            <p>
+              Centraliza tus vacantes, preguntas abiertas por oficio, Terna Top
+              3, Onboarding de 7 días y alertas tempranas de rotación.
+            </p>
+
+            <ul class="auth-features">
+              <li>✓ Enlaces públicos/QR y enlaces únicos 1 a 1</li>
+              <li>✓ Evaluación abierta con IA local o Gemini API</li>
+              <li>✓ Visor de CVs y seguimiento sin fricción</li>
+            </ul>
+          </div>
+
+          <div style="font-size: 0.84rem;">
+            <a href="index.html" style="color: #94a3b8;">
+              ← Volver a la página principal
+            </a>
+          </div>
+        </div>
+
+        <div class="auth-form-pane">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" data-auth-tab="login">
+              Iniciar Sesión
+            </button>
+            <button type="button" class="auth-tab" data-auth-tab="register">
+              Crear Cuenta PYME
+            </button>
+          </div>
+
+          <div id="authError" class="auth-error" role="alert"></div>
+
+          <!-- Formulario Login -->
+          <form id="loginForm" class="form-grid">
+            <div class="field">
+              <label for="loginEmail">Correo corporativo *</label>
+              <input
+                type="email"
+                id="loginEmail"
+                required
+                placeholder="admin@talentoagil.ai"
+                autocomplete="username"
+              />
+            </div>
+
+            <div class="field">
+              <label for="loginPassword">Contraseña *</label>
+              <input
+                type="password"
+                id="loginPassword"
+                required
+                placeholder="••••••••"
+                autocomplete="current-password"
+              />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">
+              Ingresar al Panel RR.HH. →
+            </button>
+
+            <div class="auth-demo-box">
+              <div>
+                <strong>Acceso demo:</strong><br />
+                <code>admin@talentoagil.ai</code> / <code>talento2026</code>
+              </div>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                id="fillDemoCredsBtn"
+              >
+                Autocompletar
+              </button>
+            </div>
+          </form>
+
+          <!-- Formulario Registro -->
+          <form id="registerForm" class="form-grid" style="display: none;">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="regOwner">Tu nombre *</label>
+                <input type="text" id="regOwner" required placeholder="Ej. Ana Torres" />
+              </div>
+              <div class="field">
+                <label for="regBusiness">Nombre de tu PYME *</label>
+                <input type="text" id="regBusiness" required placeholder="Ej. Taller MetalSur" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="regEmail">Correo electrónico *</label>
+              <input type="email" id="regEmail" required placeholder="ana@miempresa.com" />
+            </div>
+
+            <div class="field">
+              <label for="regPassword">Crea una contraseña (mín. 4 caracteres) *</label>
+              <input type="password" id="regPassword" required minlength="4" placeholder="••••••" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">
+              Crear cuenta e ingresar →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL ADMINISTRADOR RR.HH. (VISIBLE TRAS INICIAR SESIÓN) -->
+    <div id="appShell" class="app-shell" style="display: none;">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div>
+          <a href="index.html" class="brand-logo">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <path d="M8 10h8"></path>
+                <path d="M8 14h5"></path>
+              </svg>
+            </div>
+            <span>TalentoÁgil <em>AI</em></span>
+          </a>
+
+          <nav class="sidebar-nav" aria-label="Módulos de la aplicación">
+            <button class="sidebar-btn active" data-view="resumen" type="button">
+              <span class="sidebar-btn-left">
+                <span>📊</span>
+                <span class="label-text">Resumen</span>
+              </span>
+            </button>
+
+            <button class="sidebar-btn" data-view="reclutamiento" type="button">
+              <span class="sidebar-btn-left">
+                <span>💬</span>
+                <span class="label-text">Reclutamiento</span>
+              </span>
+              <span class="sidebar-pill" id="pillVacancies">3</span>
+            </button>
+
+            <button class="sidebar-btn" data-view="onboarding" type="button">
+              <span class="sidebar-btn-left">
+                <span>🎓</span>
+                <span class="label-text">Onboarding 7d</span>
+              </span>
+              <span class="sidebar-pill" id="pillOnboarding">2</span>
+            </button>
+
+            <button class="sidebar-btn" data-view="clima" type="button">
+              <span class="sidebar-btn-left">
+                <span>🌡️</span>
+                <span class="label-text">Clima y Alertas</span>
+              </span>
+              <span class="sidebar-pill" id="pillAlerts">2</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="user-chip">
+            <div class="user-avatar" id="userAvatarInitials">CM</div>
+            <div style="min-width: 0;">
+              <div style="font-size: 0.82rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="sidebarOwnerName">
+                Carlos Mendoza
+              </div>
+              <div style="font-size: 0.72rem; color: #94a3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" id="sidebarBizName">
+                El Buen Sabor
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-outline btn-sm" id="openGeminiModalBtn" type="button" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.16);">
+            ⚙️ Configurar IA (Gemini)
+          </button>
+          <button class="btn btn-outline btn-sm" id="resetDemoBtn" type="button" style="background: rgba(255,255,255,0.08); color: #fff; border-color: rgba(255,255,255,0.16);">
+            ↺ Reiniciar datos demo
+          </button>
+          <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button" style="color: #fca5a5; justify-content: flex-start;">
+            🚪 Cerrar sesión
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="app-main">
+        <header class="app-topbar">
+          <div>
+            <h1 id="viewTitle">Resumen General</h1>
+            <p id="viewSubtitle">
+              Estado rápido de tus vacantes, capacitaciones de 7 días y alertas de clima.
+            </p>
+          </div>
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <span class="badge badge-green" id="aiModeBadge">● Panel RR.HH. • Motor Local</span>
+            <button class="btn btn-primary btn-sm" id="openNewVacancyBtn" type="button">
+              + Nueva Vacante
+            </button>
+            <button class="btn btn-outline btn-sm" id="topbarLogoutBtn" type="button">
+              Salir
+            </button>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <section id="view-resumen" class="app-view"></section>
+          <section id="view-reclutamiento" class="app-view" style="display: none;"></section>
+          <section id="view-onboarding" class="app-view" style="display: none;"></section>
+          <section id="view-clima" class="app-view" style="display: none;"></section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal: Nueva / Editar Vacante y Preguntas -->
+    <div class="modal-backdrop" id="vacancyModal">
+      <div class="modal-card" style="max-width: 680px; max-height: 90vh; overflow-y: auto;">
+        <div class="panel-header">
+          <h3 id="vacancyModalTitle">Nueva Vacante y Preguntas de Filtro</h3>
+          <button class="btn btn-ghost btn-sm" id="closeVacancyModal" type="button">✕</button>
+        </div>
+        <form id="newVacancyForm" class="form-grid">
+          <input type="hidden" id="editingVacancyId" value="" />
+          <div class="field">
+            <label for="vacTitle">Nombre del puesto *</label>
+            <input type="text" id="vacTitle" required placeholder="Ej. Soldador, Mecánico automotriz, Personal de limpieza..." />
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="vacRoleKey">Rubro / Plantilla base</label>
+              <select id="vacRoleKey">
+                <option value="auto">✨ Detectar automáticamente según el puesto</option>
+                <option value="mozo">Mozo / Atención en Salón</option>
+                <option value="cajero">Cajero / Comercio</option>
+                <option value="asesor">Asesor Telefónico / Call Center</option>
+                <option value="delivery">Repartidor Delivery / Servicios</option>
+                <option value="limpieza">Personal de Limpieza</option>
+                <option value="mecanico">Mecánico Automotriz / Taller</option>
+                <option value="soldador">Soldador / Estructuras</option>
+                <option value="seguridad">Agente de Seguridad</option>
+                <option value="almacen">Auxiliar de Almacén</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="vacSchedule">Horario requerido *</label>
+              <input type="text" id="vacSchedule" required value="Lunes a sábado 8:00 a.m. - 5:00 p.m." />
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--border); padding-top: 14px; display: grid; gap: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+              <div>
+                <strong style="font-size: 0.92rem;">Preguntas abiertas para el postulante</strong>
+                <div style="font-size: 0.78rem; color: var(--ink-soft);">
+                  La IA sugiere 5 preguntas adaptadas al oficio; puedes editarlas o agregar más manualmente.
+                </div>
+              </div>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="suggestQuestionsBtn">
+                  ✨ Sugerir con IA
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="addManualQuestionBtn">
+                  + Pregunta manual
+                </button>
+              </div>
+            </div>
+
+            <div id="vacQuestionsEditor" style="display: grid; gap: 8px;"></div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px;">
+            <button type="button" class="btn btn-outline" id="cancelVacancyModal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" id="saveVacancySubmitBtn">Guardar Vacante</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Configuración Opcional Gemini API -->
+    <div class="modal-backdrop" id="geminiModal">
+      <div class="modal-card">
+        <div class="panel-header">
+          <h3>Configuración de IA (Opcional: Gemini API)</h3>
+          <button class="btn btn-ghost btn-sm" id="closeGeminiModal" type="button">✕</button>
+        </div>
+        <form id="geminiForm" class="form-grid">
+          <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">
+            Por defecto, el sistema funciona con el <strong>Motor Inteligente Local</strong> (100% estable sin internet ni costos). Si deseas probar <strong>Gemini AI en vivo</strong> para generar preguntas y evaluar respuestas abiertas, ingresa una API Key de Google AI Studio:
+          </p>
+          <div class="field">
+            <label for="geminiApiKeyInput">Gemini API Key (opcional)</label>
+            <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy..." />
+          </div>
+          <div style="font-size: 0.78rem; color: var(--ink-soft); background: var(--surface-alt); padding: 10px; border-radius: 8px;">
+            Nota: en una versión publicada en internet, la clave se protege en un servidor backend. Aquí se guarda solo en este navegador para pruebas académicas.
+          </div>
+          <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="clearGeminiKeyBtn">Usar solo Motor Local</button>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn btn-outline" id="cancelGeminiModal">Cerrar</button>
+              <button type="submit" class="btn btn-primary">Guardar Clave</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Visor de CV Adjunto -->
+    <div class="modal-backdrop" id="cvModal">
+      <div class="modal-card" style="max-width: 720px; max-height: 90vh; overflow-y: auto;">
+        <div class="panel-header">
+          <h3 id="cvModalTitle">Currículum del Postulante</h3>
+          <button class="btn btn-ghost btn-sm" id="closeCvModal" type="button">✕</button>
+        </div>
+        <div id="cvModalBody" style="display: grid; gap: 12px;"></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+    <script defer src="js/data.js"></script>
+    <script defer src="js/nlp-engine.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>
